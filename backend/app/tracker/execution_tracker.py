@@ -1,0 +1,40 @@
+import time
+from uuid import uuid4
+
+
+class ExecutionTracker:
+
+    def __init__(self):
+
+        self.executions = {}
+
+    def start_execution(self, input_text):
+
+        execution_id = str(uuid4())
+
+        execution = {
+            "execution_id": execution_id,
+            "input_text": input_text,
+            "status": "running",
+            "output_text": None,
+            "total_tokens": 0,
+            "total_cost": 0.0,
+            "start_time": time.time()
+        }
+
+        self.executions[execution_id] = execution
+
+        return execution
+
+    def complete_execution(self, execution_id, output_text):
+
+        execution = self.executions[execution_id]
+
+        execution["status"] = "completed"
+        execution["output_text"] = output_text
+
+        execution["duration_ms"] = (
+            time.time() - execution["start_time"]
+        ) * 1000
+
+        return execution
