@@ -38,3 +38,14 @@ class ExecutionTracker:
         ) * 1000
 
         return execution
+
+    def get_all_executions(self):
+
+    return [
+        {
+            key: value
+            for key, value in execution.items()
+            if key != "start_time"
+        }
+        for execution in self.executions.values()
+    ]
