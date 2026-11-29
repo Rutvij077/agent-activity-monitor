@@ -24,3 +24,20 @@ def test_agent_run_endpoint():
 
     assert data["status"] == "completed"
     assert data["execution_id"]
+
+def test_execution_history_endpoint():
+
+    response = client.get("/executions")
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert isinstance(data, list)
+    assert len(data) >= 1
+
+    execution = data[0]
+
+    assert "execution_id" in execution
+    assert "input_text" in execution
+    assert "status" in execution
