@@ -49,3 +49,16 @@ class ExecutionTracker:
             }
             for execution in self.executions.values()
         ]
+
+    def get_execution(self, execution_id):
+
+        execution = self.executions.get(execution_id)
+
+        if execution is None:
+            return None
+
+        return {
+            key: value
+            for key, value in execution.items()
+            if key != "start_time"
+        }
