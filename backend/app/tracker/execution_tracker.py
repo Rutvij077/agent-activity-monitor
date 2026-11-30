@@ -62,3 +62,36 @@ class ExecutionTracker:
             for key, value in execution.items()
             if key != "start_time"
         }
+    
+    def get_execution_summary(self):
+
+        executions = list(self.executions.values())
+
+        total = len(executions)
+
+        completed = sum(
+            1 for execution in executions
+            if execution["status"] == "completed"
+        )
+
+        failed = sum(
+            1 for execution in executions
+            if execution["status"] == "failed"
+        )
+
+        durations = [
+            execution.get("duration_ms", 0)
+            for execution in executions
+        ]
+
+        average_duration = (
+            sum(durations) / len(durations)
+            if durations else 0
+        )
+
+        return {
+            "total_executions": total,
+            "completed_executions": completed,
+            "failed_executions": failed,
+            "average_duration_ms": round(average_duration, 2)
+        }

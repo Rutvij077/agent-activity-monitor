@@ -22,3 +22,8 @@ def get_execution(execution_id: str):
         )
 
     return execution
+
+@router.get("/analytics/summary")
+def get_execution_summary():
+
+    return tracker.get_execution_summary()
