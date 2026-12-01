@@ -73,3 +73,16 @@ def test_home_endpoint():
 
     assert response.status_code == 200
     assert response.json()["status"] == "running"
+
+def test_execution_analytics():
+
+    response = client.get("/analytics/summary")
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert "total_executions" in data
+    assert "completed_executions" in data
+    assert "failed_executions" in data
+    assert "average_duration_ms" in data
