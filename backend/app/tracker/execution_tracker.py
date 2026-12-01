@@ -19,7 +19,8 @@ class ExecutionTracker:
             "output_text": None,
             "total_tokens": 0,
             "total_cost": 0.0,
-            "start_time": time.time()
+            "start_time": time.time(),
+            "steps": []
         }
 
         self.executions[execution_id] = execution
@@ -95,3 +96,18 @@ class ExecutionTracker:
             "failed_executions": failed,
             "average_duration_ms": round(average_duration, 2)
         }
+    
+    def record_step(self, execution_id, step_name, status):
+
+        execution = self.executions[execution_id]
+
+        step = {
+            "step_number": len(execution["steps"]) + 1,
+            "step_name": step_name,
+            "status": status,
+            "timestamp": time.time()
+        }
+
+        execution["steps"].append(step)
+
+        return step

@@ -17,8 +17,20 @@ def run_agent(request: AgentRunRequest):
 
     execution = tracker.start_execution(request.input_text)
 
+    tracker.record_step(
+        execution["execution_id"],
+        "Input received",
+        "completed"
+    )
+
     output_text = "Mock agent response generated successfully"
 
+    tracker.record_step(
+        execution["execution_id"],
+        "Response generated",
+        "completed"
+    )
+    
     completed_execution = tracker.complete_execution(
         execution["execution_id"],
         output_text

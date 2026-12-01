@@ -27,3 +27,16 @@ def get_execution(execution_id: str):
 def get_execution_summary():
 
     return tracker.get_execution_summary()
+
+@router.get("/executions/{execution_id}/steps")
+def get_execution_steps(execution_id: str):
+
+    execution = tracker.get_execution(execution_id)
+
+    if execution is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Execution not found"
+        )
+
+    return execution["steps"]
