@@ -13,3 +13,11 @@ app = FastAPI(
 app.include_router(health_router)
 app.include_router(agent_router)
 app.include_router(executions_router)
+
+@app.get("/")
+def home():
+    return {
+        "message": "AI Agent Execution Monitor API",
+        "docs": "/docs",
+        "status": "running"
+    }

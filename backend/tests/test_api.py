@@ -67,3 +67,9 @@ def test_get_invalid_execution():
     response = client.get("/executions/invalid-id")
 
     assert response.status_code == 404
+
+def test_home_endpoint():
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "running"
